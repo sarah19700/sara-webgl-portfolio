@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara Douifi | Intelligent Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .certs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.view-btn {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: rgba(0, 255, 157, 0.08);
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.view-btn:hover {
+  background: rgba(0, 255, 157, 0.16);
+  border-color: var(--accent);
+}
+    :root {
+      --bg: #05080f;
+      --surface: rgba(11, 18, 32, 0.72);
+      --border: rgba(0, 255, 157, 0.22);
+      --border-hover: rgba(0, 255, 157, 0.65);
+      --accent: #00ff9d;
+      --accent-2: #00d4ff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* WebGL Canvas */
+    #webgl-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 8, 15, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .logo span {
+      color: var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 3rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--border-hover), transparent);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 30px rgba(0, 255, 157, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-2) 75%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 1.75rem;
+      max-width: 56ch;
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 255, 157, 0.08);
+    }
+
+    /* Interactive Terminal */
+    .terminal {
+      background: rgba(6, 10, 18, 0.9);
+      border: 1px solid var(--border-hover);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .terminal-bar {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .view-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid var(--border-hover);
+      border-radius: 8px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+     transition: all 0.2s ease;
+    }
+
+    .view-toggle-btn:hover {
+      background: rgba(0, 255, 157, 0.16);
+      border-color: var(--accent);
+    }
+
+    .certs-panel {
+      margin-top: 1rem;
+    }
+
+    .certs-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .certs-list strong {
+      color: var(--text);
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .terminal-body {
+      padding: 1rem;
+      height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .term-line {
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    .term-prompt {
+      color: var(--accent);
+    }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    #term-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Focus & Skills */
+    .card h3 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      color: var(--accent-2);
+    }
+
+    /* Featured Project */
+    .featured-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #05080f;
+      background: var(--accent);
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-meta {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .project-meta strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .editable-hint {
+      color: var(--accent-2);
+      font-style: italic;
+    }
+
+    /* Certificates Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(0, 255, 157, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 255, 157, 0.3);
+      white-space: nowrap;
+    }
+
+    /* Labs & Languages */
+    .lab-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .lab-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: rgba(5, 8, 15, 0.85);
+    }
+
+    .disclaimer {
+      max-width: 780px;
+      margin: 0 auto 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: rgba(255, 189, 46, 0.06);
+      border: 1px solid rgba(255, 189, 46, 0.25);
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="webgl-canvas"></canvas>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">sara@sec-ai<span>:~$</span></a>
+      <ul class="nav-links">
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certs">Certificates</a></li>
+        <li><a href="#labs">Labs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="badge">📍 Algeria · Master's in Intelligent Systems</span>
+        <h1>Sara Douifi</h1>
+        <p>
+          Computer Science graduate (B.Sc.) pursuing a Master's in <strong>Intelligent Systems 
+        <div class="social-pills">
+          <a class="pill" href="https://www.linkedin.com/in/sara-douifi-4956b0347" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="pill" href="https://tryhackme.com/p/S.rpentia" target="_blank" rel="noopener">TryHackMe ↗</a>
+          <a class="pill" href="https://profile.hackthebox.com/profile/019fa627-555f-71b0-a26a-ee9a142c7a55" target="_blank" rel="noopener">Hack The Box ↗</a>
+          <a class="pill" href="https://www.root-me.org/RingsQueen?lang=en" target="_blank" rel="noopener">Root-Me ↗</a>
+          <a class="pill" href="mailto:saradouifi2@gmail.com">saradouifi2@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TERMINAL -->
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">sara@neuro-sec — zsh (type 'help')</span>
+        </div>
+        <div class="terminal-body" id="term-output">
+          <div class="term-line"><span class="term-prompt">sara@sec-ai:~$</span> whoami</div>
+          <div class="term-line">Sara Douifi — M.Sc. Student in Intelligent Systems | AI</div>
+          <div class="term-line"><span class="term-prompt">sara@sec-ai:~$</span> cat languages.txt</div>
+          <div class="term-line">Arabic (Native) · French (B2, TCF TP 481) · English (Fluent)</div>
+          <div class="term-line"><span class="term-prompt">sara@sec-ai:~$</span> <span style="color:var(--muted)">Type 'help' for interactive commands...</span></div>
+          <div class="term-input-row">
+            <span class="term-prompt">sara@sec-ai:~$</span>
+            <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="help | skills | projects | contact" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS AREAS -->
+    <section id="focus">
+      <h2 class="section-title">01 // Focus Areas</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🛡️ Offensive Security</h3>
+          <p>Vulnerability assessment, penetration testing fundamentals, web application security, and structured lab exploitation.</p>
+        </div>
+        <div class="card">
+          <h3>🤖 AI for Security &amp; Autonomous Agents</h3>
+          <p>Designing intelligent agents and machine learning models for automated attack detection, anomaly analysis, and incident response.</p>
+        </div>
+        <div class="card">
+          <h3>🌐 Networks &amp; Systems</h3>
+          <p>Linux administration, packet-level network traffic analysis, virtualization, and enterprise network simulation.</p>
+        </div>
+        <div class="card">
+          <h3>💡 Innovation &amp; Interactive 3D</h3>
+          <p>Building award-recognized digital products combining WebGL, virtual reality, and artificial intelligence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">02 // Technical Arsenal</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Cybersecurity</h3>
+          <div class="tags">
+            <span class="tag">Kali Linux</span>
+            <span class="tag">Metasploitable 2</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Vulnerability Assessment</span>
+            <span class="tag">Penetration Testing</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI &amp; Data Science</h3>
+          <div class="tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Deep Learning</span>
+            <span class="tag">KNN</span>
+            <span class="tag">CNN</span>
+            <span class="tag">Intelligent Agents</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Matplotlib</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Rust</span>
+            <span class="tag">C++</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">Swift</span>
+            <span class="tag">Kotlin</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Systems &amp; Networks</h3>
+          <div class="tags">
+            <span class="tag">Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">VirtualBox</span>
+            <span class="tag">Cisco Packet Tracer</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Arabic (Native)</span>
+            <span class="tag">French (B2 · TCF TP 481)</span>
+            <span class="tag">English (Fluent)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & EXPERIENCE -->
+    <section id="projects">
+      <h2 class="section-title">03 // Projects &amp; Experience</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="featured-badge">★ National "Innovative Project" Label</span>
+          <h3><img src="LogoN.ico" alt="Neuroverse Icon" /> Neuroverse  3D Virtual Tour Platform (2025)</h3>
+          <p>
+            A platform for creating immersive 3D virtual tours, combining WebGL rendering, virtual reality, and artificial intelligence. Awarded the <strong>"Innovative Project"</strong> label by Algeria's Ministry of the Knowledge Economy, Startups and Micro-enterprises.
+          </p>
+          <ul class="project-meta">
+            <li><strong>Role:</strong> <span class="editable-hint">Co-founder and Lead Developer</span></li>
+            <li><strong>Demo:</strong> <a href="https://sarah19700.github.io/Neuroverse" target="_blank" rel="noopener noreferrer">View Demo</a></li>
+          </ul>
+          <div class="tags">
+            <span class="tag">WebGL</span>
+            <span class="tag">Virtual Reality</span>
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="featured-badge" style="background: var(--accent-2);">June 2025</span>
+          <h3>🖧 Networks Internship . Algérie Télécom (Laghouat)</h3>
+          <p>
+            Discovery internship focused on the core architecture of computer networks and telecommunications infrastructure, hands-on routing/switching concepts, and enterprise network topology simulation.
+          </p>
+          <div class="tags">
+            <span class="tag">Cisco Packet Tracer</span>
+            <span class="tag">Telecommunications</span>
+            <span class="tag">Network Topologies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certs">
+  <h2 class="section-title">04 // Certificates &amp; Training</h2>
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Programme</th>
+          <th>Provider</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026</td>
+          <td>Cybersecurity (Python projects applied to cybersecurity)</td>
+          <td>VulnTech</td>
+          <td><span class="status-badge">✓ Certificate Obtained</span></td>
+        </tr>
+        <tr>
+          <td>2026</td>
+          <td>Vulnerability Assessment &amp; Penetration Testing (1-month remote training)</td>
+          <td>Trios Cyber</td>
+          <td><span class="status-badge">✓ Completed</span></td>
+        </tr>
+        <tr>
+          <td>2026</td>
+          <td>Cloud Cybersecurity</td>
+          <td>Google Skills</td>
+          <td><span class="status-badge">✓ Course Completed</span></td>
+        </tr>
+        <tr>
+          <td colspan="4">
+            <button
+              type="button"
+              class="view-toggle-btn"
+              data-target="certs-panel"
+              data-label-closed="View"
+              data-label-open="Hide"
+              aria-expanded="false"
+              aria-controls="certs-panel"
+            >View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="certs-panel" class="card certs-gallery" hidden>
+    <a class="cert-card" href="./certs/cert1.pdf" target="_blank" rel="noopener">
+      <object data="./certs/cert1.pdf" type="application/pdf" class="cert-sheet" tabindex="-1"></object>
+    </a>
+    <a class="cert-card" href="./certs/cert2.pdf" target="_blank" rel="noopener">
+      <object data="./certs/cert2.pdf" type="application/pdf" class="cert-sheet" tabindex="-1"></object>
+    </a>
+    <a class="cert-card" href="./certs/cert3.pdf" target="_blank" rel="noopener">
+      <object data="./certs/cert3.pdf" type="application/pdf" class="cert-sheet" tabindex="-1"></object>
+    </a>
+    <a class="cert-card" href="./certs/cert4.pdf" target="_blank" rel="noopener">
+      <object data="./certs/cert4.pdf" type="application/pdf" class="cert-sheet" tabindex="-1"></object>
+    </a>
+    <a class="cert-card" href="./certs/cert5.pdf" target="_blank" rel="noopener">
+      <object data="./certs/cert5.pdf" type="application/pdf" class="cert-sheet" tabindex="-1"></object>
+    </a>
+  </div>
+</section>
+  
+</section>
+    
+    <!-- HANDS-ON PRACTICE -->
+    <section id="labs">
+      <h2 class="section-title">05 // Hands-On Security Labs</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>TryHackMe</h3>
+          <p>Practicing offensive &amp; defensive security fundamentals through guided rooms and attack scenarios.</p>
+          <p style="margin-top:0.5rem;"><a class="lab-link" href="https://tryhackme.com/p/S.rpentia" target="_blank" rel="noopener">@S.rpentia → View Profile</a></p>
+        </div>
+        <div class="card">
+          <h3>Hack The Box</h3>
+          <p>Hands-on enumeration, exploitation, and privilege escalation practice on retired machines and challenges.</p>
+          <p style="margin-top:0.5rem;"><a class="lab-link" href="https://profile.hackthebox.com/profile/019fa627-555f-71b0-a26a-ee9a142c7a55" target="_blank" rel="noopener">HTB Profile → View Progress</a></p>
+        </div>
+        <div class="card">
+          <h3>Root-Me</h3>
+          <p>Solving web, network, and system security challenges across realistic vulnerability environments.</p>
+          <p style="margin-top:0.5rem;"><a class="lab-link" href="https://www.root-me.org/RingsQueen?lang=en" target="_blank" rel="noopener">@RingsQueen → View Profile</a></p>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="disclaimer">
+      ⚠️ Ethical Use Notice: All security tools and techniques referenced on this portfolio are used strictly in self-hosted lab environments or authorized training platforms for educational purposes.
+    </div>
+    <p>© 2026 Sara Douifi </p>
+  </footer>
+
+  <!-- THREE.JS WEBGL SCENE -->
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    const canvas = document.getElementById('webgl-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05080f, 0.035);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 16;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Central AI/Cyber Core (Wireframe Icosahedron + Inner Octahedron)
+    const coreGroup = new THREE.Group();
+    coreGroup.position.set(5.5, 0.5, -2);
+    scene.add(coreGroup);
+
+    const outerGeo = new THREE.IcosahedronGeometry(4.2, 2);
+    const outerMat = new THREE.MeshBasicMaterial({
+      color: 0x00ff9d,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.16
+    });
+    const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+    coreGroup.add(outerMesh);
+
+    const innerGeo = new THREE.OctahedronGeometry(2.3, 1);
+    const innerMat = new THREE.MeshBasicMaterial({
+      color: 0x00d4ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.28
+    });
+    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+    coreGroup.add(innerMesh);
+
+    // Neural Network Particle Constellation
+    const particleCount = 130;
+    const positions = new Float32Array(particleCount * 3);
+    const velocities = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 34;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 22;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+      velocities.push({
+        x: (Math.random() - 0.5) * 0.012,
+        y: (Math.random() - 0.5) * 0.012,
+        z: (Math.random() - 0.5) * 0.012
+      });
+    }
+
+    const particlesGeo = new THREE.BufferGeometry();
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    const particlesMat = new THREE.PointsMaterial({
+      color: 0x00ff9d,
+      size: 0.11,
+      transparent: true,
+      opacity: 0.8
+    });
+
+    const particleSystem = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particleSystem);
+
+    // Dynamic Connecting Synapses
+    const maxSegments = particleCount * particleCount;
+    const linePositions = new Float32Array(maxSegments * 3);
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+
+    const lineMat = new THREE.LineBasicMaterial({
+      color: 0x00d4ff,
+      transparent: true,
+      opacity: 0.14
+    });
+    const linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+    scene.add(linesMesh);
+
+    // Mouse & Scroll Parallax
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      outerMesh.rotation.y += 0.0022;
+      outerMesh.rotation.x += 0.001;
+      innerMesh.rotation.y -= 0.004;
+      innerMesh.rotation.z += 0.002;
+
+      // Update particle positions
+      const posArr = particlesGeo.attributes.position.array;
+      for (let i = 0; i < particleCount; i++) {
+        posArr[i * 3] += velocities[i].x;
+        posArr[i * 3 + 1] += velocities[i].y;
+        posArr[i * 3 + 2] += velocities[i].z;
+
+        if (Math.abs(posArr[i * 3]) > 17) velocities[i].x *= -1;
+        if (Math.abs(posArr[i * 3 + 1]) > 11) velocities[i].y *= -1;
+        if (Math.abs(posArr[i * 3 + 2]) > 9) velocities[i].z *= -1;
+      }
+      particlesGeo.attributes.position.needsUpdate = true;
+
+      // Connect nearby nodes
+      let vertexIdx = 0;
+      const connectDist = 3.8;
+      for (let i = 0; i < particleCount; i++) {
+        for (let j = i + 1; j < particleCount; j++) {
+          const dx = posArr[i * 3] - posArr[j * 3];
+          const dy = posArr[i * 3 + 1] - posArr[j * 3 + 1];
+          const dz = posArr[i * 3 + 2] - posArr[j * 3 + 2];
+          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+          if (dist < connectDist) {
+            linePositions[vertexIdx++] = posArr[i * 3];
+            linePositions[vertexIdx++] = posArr[i * 3 + 1];
+            linePositions[vertexIdx++] = posArr[i * 3 + 2];
+            linePositions[vertexIdx++] = posArr[j * 3];
+            linePositions[vertexIdx++] = posArr[j * 3 + 1];
+            linePositions[vertexIdx++] = posArr[j * 3 + 2];
+          }
+        }
+      }
+      lineGeo.setDrawRange(0, vertexIdx / 3);
+      lineGeo.attributes.position.needsUpdate = true;
+
+      // Smooth camera parallax
+      camera.position.x += (mouseX * 1.6 - camera.position.x) * 0.04;
+      camera.position.y += (-mouseY * 1.2 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+
+  <!-- INTERACTIVE TERMINAL SCRIPT -->
+  <script>
+    const termOutput = document.getElementById('term-output');
+    const termInput = document.getElementById('term-input');
+    const inputRow = termInput.parentElement;
+
+    const commands = {
+      help: "Available commands: whoami, skills, projects, certs, labs, contact, clear",
+      whoami: "Sara Douifi — CS B.Sc. | M.Sc. Intelligent Systems | Cybersecurity & AI Agents.",
+      skills: "Cyber: Kali, Nmap, Wireshark, Metasploitable 2 | AI: ML/DL, CNN, KNN, Intelligent Agents | Code: Python, Rust, C++, Java, JS, Swift, Kotlin",
+      projects: "1) Neuroverse (2025): 3D WebGL + VR + AI platform (National Innovative Project Label). 2) Algérie Télécom Networks Internship.",
+      certs: "2026: VulnTech Cybersecurity (Python) | Trios Cyber VAPT | Google Skills Cloud Cybersecurity.",
+      labs: "TryHackMe (@S.rpentia) | Hack The Box | Root-Me (@RingsQueen) | PortSwigger Web Security Academy.",
+      contact: "Email: saradouifi2@gmail.com | LinkedIn: linkedin.com/in/sara-douifi-4956b0347"
+    };
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const raw = termInput.value.trim();
+        const cmd = raw.toLowerCase();
+        termInput.value = '';
+
+        if (cmd === 'clear') {
+          Array.from(termOutput.querySelectorAll('.term-line')).forEach(el => el.remove());
+          return;
+        }
+
+        const cmdLine = document.createElement('div');
+        cmdLine.className = 'term-line';
+        cmdLine.innerHTML = `<span class="term-prompt">sara@sec-ai:~$</span> ${raw}`;
+        termOutput.insertBefore(cmdLine, inputRow);
+
+        if (raw) {
+          const resLine = document.createElement('div');
+          resLine.className = 'term-line';
+          resLine.style.color = commands[cmd] ? '#00d4ff' : '#f87171';
+          resLine.textContent = commands[cmd] || `Command not found: ${raw}. Type 'help' for options.`;
+          termOutput.insertBefore(resLine, inputRow);
+        }
+
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+    });
+  </script>
+  <script>
+  document.querySelectorAll('.view-toggle-btn').forEach((btn) => {
+    const targetId = btn.dataset.target;
+    const panel = document.getElementById(targetId);
+    if (!panel) return;
+
+    const closedLabel = btn.dataset.labelClosed || 'View';
+    const openLabel = btn.dataset.labelOpen || 'Hide';
+
+    btn.addEventListener('click', () => {
+      const willOpen = panel.hasAttribute('hidden');
+      if (willOpen) {
+        panel.removeAttribute('hidden');
+        btn.textContent = openLabel;
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.textContent = closedLabel;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>
+</body>
+</html>
